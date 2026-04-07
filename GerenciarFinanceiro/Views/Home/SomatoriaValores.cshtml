@@ -1,0 +1,91 @@
+﻿@model List<RegistrosFinanceiros>
+
+<div class="row mt-5">
+
+    <a asp-action="Index" class="btn btn-info w-100 mb-5">Voltar</a>
+
+    <!-- GANHOS -->
+    <div class="col-md-4">
+        <h2>Ganhos</h2>
+
+        <table class="table table-bordered mt-2">
+            <thead class="table-success">
+                <tr>
+                    <th>Categoria</th>
+                    <th>Transação</th>
+                    <th>Valor</th>
+                </tr>
+            </thead>
+
+            <tbody class="table-light">
+                @if (Model.Any())
+                {
+                    @foreach (var ganho in Model.Where(x => x.TransacaoNome.ToLower() == "ganho"))
+                    {
+                        <tr>
+                            <td>@ganho.CategoriaNome</td>
+                            <td>@ganho.TransacaoNome</td>
+                            <td>R$ @ganho.ValorCategoria</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- GASTOS -->
+    <div class="col-md-4">
+        <h2>Gastos</h2>
+
+        <table class="table table-bordered mt-2">
+            <thead class="table-danger">
+                <tr>
+                    <th>Categoria</th>
+                    <th>Transação</th>
+                    <th>Valor</th>
+                </tr>
+            </thead>
+
+            <tbody class="table-light">
+                @if (Model.Any())
+                {
+                    @foreach (var gasto in Model.Where(x => x.TransacaoNome.ToLower() == "gasto"))
+                    {
+                        <tr>
+                            <td>@gasto.CategoriaNome</td>
+                            <td>@gasto.TransacaoNome</td>
+                            <td>R$ @gasto.ValorCategoria</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- TOTAIS -->
+    <div class="col-md-4">
+        <h2>Totais</h2>
+
+        <table class="table table-bordered mt-2">
+            <thead class="table-dark">
+                <tr>
+                    <th>Gastos</th>
+                    <th>Ganhos</th>
+                    <th>Diferença</th>
+                </tr>
+            </thead>
+
+            <tbody class="table-light">
+                @if (Model.Any())
+                {
+                    <tr>
+                        <td>R$ @Model.First().Gastos</td>
+                        <td>R$ @Model.First().Ganhos</td>
+                        <td>R$ @Model.First().Diferenca</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>
